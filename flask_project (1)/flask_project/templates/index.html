@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="nav">
+        <p>LOGO .</p>
+        <div class="nav-menu">
+            <ul>
+                <li><a href="{{ url_for('pagina_principal') }}" class="link active">Home</a></li>
+                <li><a href="#" class="link">Blog</a></li>
+                <li><a href="#" class="link">Service</a></li>
+                <li><a href="#" class="link">About</a></li>
+            </ul>
+        </div>
+        <div class="nav-button">
+            <button class="btn" onclick="location.href='{{ url_for('mi_perfil') }}'">Mi Perfil</button>
+            <button class="btn" onclick="location.href='{{ url_for('logout') }}'">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="welcome-page active">
+        <h1>¡Bienvenido, {{ usuario }}!</h1>
+        <p>Has iniciado sesión correctamente</p>
+        <div class="dashboard-options">
+            <div class="option-card">
+                <i class="fas fa-user-circle"></i>
+                <h3>Mi Perfil</h3>
+                <p>Ver y editar tu información personal</p>
+                <button class="btn-card" onclick="location.href='{{ url_for('mi_perfil') }}'">Ver Perfil</button>
+            </div>
+            <div class="option-card">
+                <i class="fas fa-cog"></i>
+                <h3>Configuración</h3>
+                <p>Ajusta las preferencias de tu cuenta</p>
+                <button class="btn-card">Configurar</button>
+            </div>
+            <div class="option-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Estadísticas</h3>
+                <p>Revisa tu actividad y progreso</p>
+                <button class="btn-card">Ver Estadísticas</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
